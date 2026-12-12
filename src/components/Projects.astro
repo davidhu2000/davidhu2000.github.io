@@ -24,13 +24,13 @@ async function githubLabel(repo: string) {
 
 const holdUrl = "https://davidhu.io/hold";
 const gpuUrl = "https://davidhu.io/internet-gpu";
-const riftUrl = "https://davidhu.io/riftline";
+const riftUrl = "https://davidhu.io/rift-kingdom";
 const [spinners, knots, holdLabel, gpuLabel, riftLabel] = await Promise.all([
   githubLabel("react-spinners"),
   githubLabel("kube-knots"),
   githubLabel("hold"),
   githubLabel("internet-gpu"),
-  githubLabel("riftline"),
+  githubLabel("rift-kingdom"),
 ]);
 const projects = [
   {
@@ -100,7 +100,7 @@ const projects = [
       "Restore power to a freezing colony in an eight-mission campaign, or team up with friends for a raid in your browser.",
     image: riftKingdom,
     links: [
-      { name: riftLabel, href: "https://github.com/davidhu2000/riftline" },
+      { name: riftLabel, href: "https://github.com/davidhu2000/rift-kingdom" },
       { name: "Play", href: riftUrl },
     ],
   },
