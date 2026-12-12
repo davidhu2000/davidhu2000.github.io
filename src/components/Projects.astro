@@ -2,6 +2,8 @@
 import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
 import hold from "../assets/main/hold.webp";
+import internetGpu from "../assets/main/internet-gpu.png";
+import riftKingdom from "../assets/main/rift-kingdom.jpg";
 import magicHour from "../assets/main/magic-hour.webp";
 import kubeKnots from "../assets/main/kube-knots.webp";
 import SpinnerArt from "./SpinnerArt.astro";
@@ -21,10 +23,14 @@ async function githubLabel(repo: string) {
 }
 
 const holdUrl = "https://davidhu.io/hold";
-const [spinners, knots, holdLabel] = await Promise.all([
+const gpuUrl = "https://davidhu.io/internet-gpu";
+const riftUrl = "https://davidhu.io/riftline";
+const [spinners, knots, holdLabel, gpuLabel, riftLabel] = await Promise.all([
   githubLabel("react-spinners"),
   githubLabel("kube-knots"),
   githubLabel("hold"),
+  githubLabel("internet-gpu"),
+  githubLabel("riftline"),
 ]);
 const projects = [
   {
@@ -74,6 +80,30 @@ const projects = [
       { name: "Play", href: holdUrl },
     ],
   },
+  {
+    title: "The Internet’s GPU",
+    href: gpuUrl,
+    description: "Lend your GPU to help strangers reveal a mystery image, one tile at a time.",
+    details:
+      "Everyone starts with a black canvas. Your browser renders one tile at a time, and the last tile unlocks the image’s title.",
+    image: internetGpu,
+    links: [
+      { name: gpuLabel, href: "https://github.com/davidhu2000/internet-gpu" },
+      { name: "Render", href: gpuUrl },
+    ],
+  },
+  {
+    title: "Rift Kingdom",
+    href: riftUrl,
+    description: "A real-time strategy game inspired by the Three Kingdoms, set in space.",
+    details:
+      "Restore power to a freezing colony in an eight-mission campaign, or team up with friends for a raid in your browser.",
+    image: riftKingdom,
+    links: [
+      { name: riftLabel, href: "https://github.com/davidhu2000/riftline" },
+      { name: "Play", href: riftUrl },
+    ],
+  },
 ];
 ---
 
@@ -87,7 +117,7 @@ const projects = [
               src={image}
               alt=""
               widths={[420, 760, 1000]}
-              sizes="(max-width: 760px) 90vw, (max-width: 1024px) 43vw, (max-width: 1280px) 21vw, 260px"
+              sizes="(max-width: 760px) 90vw, (max-width: 1024px) 43vw, (max-width: 1280px) 29vw, 360px"
               quality={83}
             />
           ) : (
@@ -115,8 +145,8 @@ const projects = [
 <style>
   .projects {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: clamp(1rem, 1.9vw, 1.65rem);
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.2rem clamp(1rem, 1.9vw, 1.65rem);
   }
 
   article {
@@ -184,7 +214,6 @@ const projects = [
   @media (max-width: 760px) {
     .projects {
       grid-template-columns: 1fr;
-      gap: 2.2rem;
     }
   }
 </style>
