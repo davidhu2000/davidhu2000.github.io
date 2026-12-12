@@ -16,6 +16,13 @@ const { meta } = Astro.props;
   <head>
     <BaseHead {...meta} />
     <script is:inline>
+      // GitHub Pages adds a slash when serving a directory index.
+      const url = new URL(location.href);
+      if (url.pathname !== "/" && url.pathname.endsWith("/")) {
+        url.pathname = url.pathname.slice(0, -1);
+        history.replaceState(history.state, "", url);
+      }
+
       const savedTheme = localStorage.getItem("theme");
       if (savedTheme ? savedTheme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches) {
         document.documentElement.classList.add("dark");

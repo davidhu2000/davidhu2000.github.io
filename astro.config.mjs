@@ -23,6 +23,7 @@ const options = {
 // https://astro.build/config
 export default defineConfig({
   site: "https://davidhu.io",
+  trailingSlash: process.env.NODE_ENV === "development" ? "ignore" : "never",
   integrations: [mdx(), sitemap(), icon({ iconDir: "src/components/icons" })],
   compressHTML: true,
   vite: { plugins: [tailwindcss()] },
