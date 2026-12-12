@@ -22,7 +22,7 @@ const options = {
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://www.davidhu.io",
+  site: "https://davidhu.io",
   integrations: [mdx(), sitemap(), icon({ iconDir: "src/components/icons" })],
   compressHTML: true,
   vite: { plugins: [tailwindcss()] },

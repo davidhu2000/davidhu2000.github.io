@@ -20,7 +20,7 @@ async function githubLabel(repo: string) {
   return stars ? `GitHub ★ ${stars.toLocaleString("en-US")}` : "GitHub";
 }
 
-const holdUrl = "https://www.davidhu.io/hold/";
+const holdUrl = "https://davidhu.io/hold/";
 const [spinners, knots, holdLabel] = await Promise.all([
   githubLabel("react-spinners"),
   githubLabel("kube-knots"),
@@ -41,7 +41,7 @@ const projects = [
   },
   {
     title: "React Spinners",
-    href: "https://www.davidhu.io/react-spinners/",
+    href: "https://davidhu.io/react-spinners/",
     description: "A collection of loading spinners for React with zero dependencies.",
     details:
       "I made a set of React loaders with zero dependencies. Pick a spinner, adjust the size, color, and speed, then copy the JSX.",
@@ -52,14 +52,14 @@ const projects = [
   },
   {
     title: "Kube Knots",
-    href: "https://www.davidhu.io/kube-knots/",
+    href: "https://davidhu.io/kube-knots/",
     description: "A desktop app for managing Kubernetes clusters on macOS, Windows, and Linux.",
     details:
       "I built this desktop app with Rust and React to manage Kubernetes clusters on macOS, Windows, and Linux.",
     image: kubeKnots,
     links: [
       { name: knots, href: "https://github.com/davidhu2000/kube-knots" },
-      { name: "Download", href: "https://www.davidhu.io/kube-knots/downloads" },
+      { name: "Download", href: "https://davidhu.io/kube-knots/downloads" },
     ],
   },
   {
