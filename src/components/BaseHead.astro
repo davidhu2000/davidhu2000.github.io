@@ -1,6 +1,5 @@
 ---
 import portrait from "../assets/main/me.webp";
-import "../styles/global.css";
 
 export interface Props {
   title: string;
@@ -9,6 +8,7 @@ export interface Props {
 }
 
 const { title, description, image = portrait.src } = Astro.props;
+const imageUrl = new URL(image, Astro.url);
 ---
 
 <meta charset="utf-8" />
@@ -58,20 +58,20 @@ const { title, description, image = portrait.src } = Astro.props;
 <!-- Google / Search Engine Tags -->
 <meta itemprop="name" content={title} />
 <meta itemprop="description" content={description} />
-<meta itemprop="image" content={new URL(image, Astro.url)} />
+<meta itemprop="image" content={imageUrl} />
 
 <!-- Facebook Meta Tags -->
 <meta property="og:type" content="website" />
 <meta property="og:url" content={Astro.url} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:image" content={new URL(image, Astro.url)} />
+<meta property="og:image" content={imageUrl} />
 
 <!-- Twitter Meta Tags -->
 <meta property="twitter:card" content="summary_large_image" />
 <meta property="twitter:url" content={Astro.url} />
 <meta property="twitter:title" content={title} />
 <meta property="twitter:description" content={description} />
-<meta property="twitter:image" content={new URL(image, Astro.url)} />
+<meta property="twitter:image" content={imageUrl} />
 
 <link rel="alternate" type="application/rss+xml" title="David Hu" href="/rss.xml" />

@@ -1,13 +1,39 @@
 ---
+import BaseHead, { type Props as Metadata } from "../components/BaseHead.astro";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
-import BaseLayout from "./BaseLayout.astro";
+import "../styles/base.css";
+
+interface Props {
+  meta: Metadata;
+}
 
 const { meta } = Astro.props;
 ---
 
-<BaseLayout meta={meta}>
-  <Header />
-  <slot />
-  <Footer />
-</BaseLayout>
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead {...meta} />
+    <script is:inline>
+      const savedTheme = localStorage.getItem("theme");
+      if (savedTheme ? savedTheme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches) {
+        document.documentElement.classList.add("dark");
+      }
+    </script>
+  </head>
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+      <iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-5FGSK6K"
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"
+      ></iframe>
+    </noscript>
+    <Header />
+    <slot />
+    <Footer />
+  </body>
+</html>

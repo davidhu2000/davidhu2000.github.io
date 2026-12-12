@@ -95,15 +95,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@astrojs/prefetch@npm:0.4.1":
-  version: 0.4.1
-  resolution: "@astrojs/prefetch@npm:0.4.1"
-  dependencies:
-    throttles: ^1.0.1
-  checksum: 83bb0957fff80f9a0c9cb303ac2c3b8c87d4519f0879dc0cfbc02498303efcc92aacb9b1eb6091ad60048f2cb5cba12b94d688641fd9cc71672912a7d47e03ef
-  languageName: node
-  linkType: hard
-
 "@astrojs/prism@npm:3.2.0":
   version: 3.2.0
   resolution: "@astrojs/prism@npm:3.2.0"
@@ -257,7 +248,6 @@ __metadata:
   resolution: "@davidhu/blog@workspace:."
   dependencies:
     "@astrojs/mdx": 4.2.5
-    "@astrojs/prefetch": 0.4.1
     "@astrojs/rss": 4.0.11
     "@astrojs/sitemap": 3.3.1
     "@astrojs/tailwind": 6.0.2
@@ -7255,13 +7245,6 @@ __metadata:
   version: 1.0.0
   resolution: "throttleit@npm:1.0.0"
   checksum: 1b2db4d2454202d589e8236c07a69d2fab838876d370030ebea237c34c0a7d1d9cf11c29f994531ebb00efd31e9728291042b7754f2798a8352ec4463455b659
-  languageName: node
-  linkType: hard
-
-"throttles@npm:^1.0.1":
-  version: 1.0.1
-  resolution: "throttles@npm:1.0.1"
-  checksum: 0f3b36b8fcba720df7ab283f40f4e4d6b1b31939dba7fafac6e4e8bc1743eeaff546916a66344be7af1d7a2d014d799e7924009a15118887aef0cfc5292559a1
   languageName: node
   linkType: hard
 

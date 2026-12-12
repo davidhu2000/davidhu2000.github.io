@@ -1,0 +1,20 @@
+---
+import type { GetStaticPathsOptions } from "astro";
+import { SITE } from "../../../config";
+import { getPosts } from "../../../helpers/getPosts";
+import BlogList from "../../../layouts/BlogList.astro";
+
+export function getStaticPaths({ paginate }: GetStaticPathsOptions) {
+  const posts = getPosts();
+  const tags = new Set(posts.flatMap((post) => post.frontmatter.tags));
+
+  return [...tags].flatMap((tag) =>
+    paginate(
+      posts.filter((post) => post.frontmatter.tags.includes(tag)),
+      { params: { tag }, pageSize: SITE.postsPerPage }
+    )
+  );
+}
+---
+
+<BlogList page={Astro.props.page} tag={Astro.params.tag} />

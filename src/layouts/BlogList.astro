@@ -1,30 +1,42 @@
 ---
+import type { Page } from "astro";
 import { Icon } from "astro-icon/components";
 import BlogListItem from "../components/BlogListItem.astro";
 import Pagination from "../components/Pagination.astro";
-import type { IPageProps } from "../helpers/staticPathProps";
+import { SITE } from "../config";
+import type { TPost } from "../helpers/getPosts";
+import PageLayout from "./PageLayout.astro";
 
-interface Props extends IPageProps {
+interface Props {
+  page: Page<TPost>;
   tag?: string;
 }
 
 const { tag, page } = Astro.props;
+const section = tag ? `Posts by tag '${tag}'` : "Writing";
+const pageSuffix = page.currentPage > 1 ? ` — Page ${page.currentPage}` : "";
+const title = `${section}${pageSuffix} — ${SITE.name}`;
+const description = tag
+  ? SITE.description
+  : "David Hu on building software, picking technologies, and managing infrastructure.";
 ---
 
-<main class="reading">
-  <header class="page-top">
-    {tag && (
-      <a href="/blog" class="more">
-        <Icon name="mdi:arrow-left" /> All posts
-      </a>
-    )}
-    <h1 class:list={{ topic: tag }}>{tag ? `#${tag}` : "Writing"}</h1>
-  </header>
-  {page.data.map((post) => (
-    <BlogListItem post={post} detailed />
-  ))}
-  <Pagination prevUrl={page.url.prev} nextUrl={page.url.next} />
-</main>
+<PageLayout meta={{ title, description }}>
+  <main class="reading">
+    <header class="page-top">
+      {tag && (
+        <a href="/blog" class="more">
+          <Icon name="mdi:arrow-left" /> All posts
+        </a>
+      )}
+      <h1 class:list={{ topic: tag }}>{tag ? `#${tag}` : "Writing"}</h1>
+    </header>
+    {page.data.map((post) => (
+      <BlogListItem post={post} detailed />
+    ))}
+    <Pagination prevUrl={page.url.prev} nextUrl={page.url.next} />
+  </main>
+</PageLayout>
 
 <style>
   .topic {
