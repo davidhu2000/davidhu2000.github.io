@@ -1,12 +1,12 @@
+import { unified } from "@astrojs/markdown-remark";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
-import tailwind from "@astrojs/tailwind";
+import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
+import icon from "astro-icon";
 import rehypePrettyCode from "rehype-pretty-code";
 
 import { remarkReadingTime } from "./plugins/remark-reading-time.mjs";
-
-import icon from "astro-icon";
 
 /** @type {import('rehype-pretty-code').Options} */
 const options = {
@@ -23,12 +23,15 @@ const options = {
 // https://astro.build/config
 export default defineConfig({
   site: "https://www.davidhu.io",
-  integrations: [mdx(), sitemap(), tailwind(), icon()],
+  integrations: [mdx(), sitemap(), icon({ iconDir: "src/components/icons" })],
+  compressHTML: true,
+  vite: { plugins: [tailwindcss()] },
   prefetch: true,
   markdown: {
     syntaxHighlight: false,
-    // TODO: this plugin does not work for mdx files, need to figure out why
-    rehypePlugins: [[rehypePrettyCode, options]],
-    remarkPlugins: [remarkReadingTime],
+    processor: unified({
+      rehypePlugins: [[rehypePrettyCode, options]],
+      remarkPlugins: [remarkReadingTime],
+    }),
   },
 });
