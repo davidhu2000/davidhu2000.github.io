@@ -1,0 +1,62 @@
+---
+const dots = Array.from({ length: 12 }, (_, i) => i);
+---
+
+<svg viewBox="0 0 416 234" aria-hidden="true" fill="#28165b">
+  <defs>
+    <linearGradient id="lilac" x2="0.4" y2="1">
+      <stop stop-color="#ded1ff" />
+      <stop offset="1" stop-color="#ac8cf1" />
+    </linearGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".68" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+    <path id="star" d="M0 -12Q1 -1 10 0Q1 1 0 12Q-1 1 -10 0Q-1 -1 0 -12" />
+  </defs>
+  <path fill="url(#lilac)" d="M0 0h416v234H0z" />
+  <g transform="rotate(-23 208 117)" fill="none" stroke="#4a2d88" stroke-width="0.8">
+    <ellipse cx="208" cy="117" rx="240" ry="63" />
+    <ellipse cx="208" cy="117" rx="258" ry="76" />
+    <ellipse cx="208" cy="117" rx="271" ry="91" />
+    <circle cx="28" cy="75.3" r="4" fill="#28165b" />
+    <circle cx="366" cy="177" r="6" fill="#28165b" />
+  </g>
+  <g class="loader">
+    {dots.map((i) => (
+      <circle cx="208" cy="46" r={4 + i * 1.25} transform={`rotate(${-30 * i - 48} 208 117)`} />
+    ))}
+  </g>
+  <use href="#star" transform="translate(74 61) scale(1.25)" />
+  <use href="#star" transform="translate(346 183)" />
+  <use href="#star" transform="translate(53 76) scale(.46)" />
+  <g fill="#fff9ee">
+    <use href="#star" transform="translate(106 171) scale(1.45)" />
+    <use href="#star" transform="translate(298 51)" />
+    <use href="#star" transform="translate(364 161) scale(.64)" />
+    <use href="#star" transform="translate(268 206) scale(.43)" />
+    <use href="#star" transform="translate(36 122) scale(.53)" />
+  </g>
+  <rect
+    width="100%"
+    height="100%"
+    filter="url(#grain)"
+    opacity=".42"
+    style="mix-blend-mode:overlay"
+  />
+</svg>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    :global(a:is(:hover, :focus-visible)) .loader {
+      transform-origin: center;
+      animation: spin 1.6s linear infinite;
+    }
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+</style>

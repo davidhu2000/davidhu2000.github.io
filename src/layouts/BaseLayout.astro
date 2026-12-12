@@ -1,12 +1,11 @@
 ---
 import BaseHead from "../components/BaseHead.astro";
-import BasicScripts from "../components/BasicScripts.astro";
 import "../styles/base.css";
 
 const { meta = {} } = Astro.props;
 ---
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <BaseHead {...meta} />
@@ -26,19 +25,17 @@ const { meta = {} } = Astro.props;
     </script>
   </head>
 
-  <body
-    class="antialiased text-gray-900 dark:text-slate-300 tracking-tight bg-white dark:bg-slate-900"
-  >
+  <body>
     <!-- Google Tag Manager (noscript) -->
     <noscript>
       <iframe
         src="https://www.googletagmanager.com/ns.html?id=GTM-5FGSK6K"
         height="0"
         width="0"
-        style="display:none;visibility:hidden"></iframe>
+        style="display:none;visibility:hidden"
+      ></iframe>
     </noscript>
     <!-- End Google Tag Manager (noscript) -->
     <slot />
-    <BasicScripts />
   </body>
 </html>

@@ -261,6 +261,8 @@ __metadata:
     "@astrojs/rss": 4.0.11
     "@astrojs/sitemap": 3.3.1
     "@astrojs/tailwind": 6.0.2
+    "@fontsource-variable/dm-sans": ^5.3.1
+    "@fontsource-variable/newsreader": ^5.3.1
     "@iconify-json/fa-brands": ^1.2.1
     "@iconify-json/mdi": ^1.2.3
     "@iconify-json/simple-icons": ^1.2.33
@@ -460,6 +462,20 @@ __metadata:
   version: 0.25.2
   resolution: "@esbuild/win32-x64@npm:0.25.2"
   conditions: os=win32 & cpu=x64
+  languageName: node
+  linkType: hard
+
+"@fontsource-variable/dm-sans@npm:^5.3.1":
+  version: 5.3.1
+  resolution: "@fontsource-variable/dm-sans@npm:5.3.1"
+  checksum: 36280e01f8544d015daa8974a5580cd3cb2070aba3d84c216e7610d8c7fe0a4ee2d5d41f99c0d2c76182a9c261eda953ba2c83db1a383c2b2cc75b72420418bf
+  languageName: node
+  linkType: hard
+
+"@fontsource-variable/newsreader@npm:^5.3.1":
+  version: 5.3.1
+  resolution: "@fontsource-variable/newsreader@npm:5.3.1"
+  checksum: 2f91fef49acb938ce7f77057195ca1434385f58581709b79c017df5da4942ed132fff48c7f5b7807f06e90ae91d4d55046f5dc0952087ade2812f99fb8cdf64c
   languageName: node
   linkType: hard
 

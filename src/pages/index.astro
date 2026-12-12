@@ -1,33 +1,182 @@
 ---
-import BlogTech from "../components/BlogTech.astro";
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import illustration from "../assets/hero-options/overhead.webp";
+import darkIllustration from "../assets/hero-options/overhead-dark.webp";
+import Projects from "../components/Projects.astro";
 import HighlightedBlogs from "../components/HighlightedBlogs.astro";
-import IconProgramming from "../components/icons/IconProgramming.astro";
+import { SITE } from "../config";
+import { socialLinks } from "../data/socialLinks";
 import PageLayout from "../layouts/PageLayout.astro";
-
-const canonical = new URL(`/`, Astro.site);
-
-const title = "David Hu";
-const description = "Sometimes I write code. Other times, I write code with coffee.";
 ---
 
-<PageLayout meta={{ title, description, canonical }}>
-  <main>
-    <section class="scroll-mt-16">
-      <div class="px-4 py-16 mx-auto max-w-6xl lg:px-8 lg:py-20">
-        <IconProgramming />
-        <h1 class="text-5xl font-bold leading-tighter tracking-tighter my-4 text-center">
-          Welcome to David Hu's personal site.
-        </h1>
-
-        <p class="text-xl text-gray-600 mb-8 dark:text-slate-400 text-center">
-          I work as a Full Stack Engineer and write blogs (sometimes) about all things software (so
-          far)
+<PageLayout meta={{ title: SITE.name, description: SITE.description, image: illustration.src }}>
+  <main class="wrap">
+    <section class="intro">
+      <div>
+        <h1>Hi, I’m <span>David Hu.</span></h1>
+        <p class="role">
+          Co-founder &amp; CTO at <a href="https://magichour.ai" class="text-link">Magic Hour</a>.
         </p>
+        <p>
+          I build AI tools for creators. I also made
+          <a href="https://www.davidhu.io/react-spinners/">React Spinners</a>, so you might’ve seen
+          my work while waiting for someone else’s to load.
+        </p>
+        <div class="actions">
+          <a href="/contact" class="cta">
+            Get in touch <Icon name="mdi:arrow-top-right" />
+          </a>
+          {socialLinks.map(({ url, label, icon }) => (
+            <a class="social" href={url} aria-label={label} title={label}>
+              <Icon name={icon} />
+            </a>
+          ))}
+        </div>
       </div>
+      {[illustration, darkIllustration].map((src) => (
+        <Image
+          src={src}
+          class={src === illustration ? "dark:hidden" : "hidden dark:block"}
+          alt="Overhead view of David wearing wired EarPods and a black T-shirt, typing on a laptop with five monitors and coffee nearby"
+          widths={[540, 820, 1140]}
+          sizes="(max-width: 760px) 95vw, (max-width: 1280px) 45vw, 580px"
+          loading="lazy"
+          fetchpriority="high"
+          quality={84}
+        />
+      ))}
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <h2 class="section-title">Selected projects</h2>
+        <a href="/projects" class="more">
+          All projects <Icon name="mdi:arrow-right" />
+        </a>
+      </div>
+      <Projects />
     </section>
 
     <HighlightedBlogs />
-
-    <BlogTech />
   </main>
 </PageLayout>
+
+<style>
+  .intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding-block: clamp(2rem, 2.85vw, 2.5rem) clamp(3rem, 4vw, 3.5rem);
+  }
+
+  h1 {
+    font-size: min(5.7vw, 4.55rem);
+    margin: 0.2em 0 0.38em -0.045em;
+  }
+
+  h1 span {
+    position: relative;
+    white-space: nowrap;
+  }
+
+  h1 span::after {
+    content: "";
+    position: absolute;
+    width: 99%;
+    height: 0.2em;
+    left: -0.5%;
+    bottom: -0.08em;
+    transform: rotate(-1.7deg);
+    border-top: 0.1em solid var(--accent);
+    border-radius: 75% 95% 0 0;
+  }
+
+  p {
+    font-size: clamp(1.05rem, 1.48vw, 1.25rem);
+    line-height: 1.55;
+    color: var(--body);
+    max-width: min(94%, 24em);
+    text-wrap: pretty;
+  }
+
+  p a {
+    font-weight: 590;
+    white-space: nowrap;
+  }
+
+  .role {
+    color: var(--ink);
+    font-size: clamp(1.12rem, 1.75vw, 1.4rem);
+    margin-bottom: 0.48em;
+    letter-spacing: -0.027em;
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 0.95rem;
+    margin-top: 1.85rem;
+  }
+
+  .cta {
+    margin-right: 0.52rem;
+    white-space: nowrap;
+  }
+
+  .social {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2.75rem;
+    font-size: 1.38rem;
+  }
+
+  .social[aria-label="GitHub"] {
+    font-size: 1.75rem;
+  }
+
+  .social[aria-label="X"] {
+    font-size: 1.22rem;
+  }
+
+  img {
+    width: 104%;
+    max-width: none;
+  }
+
+  @media (min-width: 1024px) and (max-height: 810px) {
+    .intro {
+      padding-block: 1.25rem 2rem;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .intro {
+      grid-template-columns: 1fr;
+      gap: 2.3rem;
+      padding-block: 2.5rem;
+    }
+
+    h1 {
+      font-size: min(11.6vw, 4.1rem);
+      margin-bottom: 0.5em;
+    }
+
+    p,
+    img {
+      max-width: 100%;
+    }
+
+    .actions {
+      gap: min(2.35vw, 0.75rem);
+      margin-top: 1.4rem;
+    }
+
+    .cta {
+      margin-right: 0.25rem;
+      padding-inline: 1.1rem;
+      font-size: min(4.4vw, 1rem);
+    }
+  }
+</style>

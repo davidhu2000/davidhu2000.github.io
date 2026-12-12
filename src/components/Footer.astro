@@ -1,40 +1,42 @@
 ---
-import { Icon } from "astro-icon/components";
-
 import { socialLinks } from "../data/socialLinks";
-
-const today = new Date();
-
-const links = socialLinks;
-// .concat({
-//   label: "RSS",
-//   url: "/rss.xml",
-//   icon: "mdi:rss-feed",
-// });
 ---
 
-<footer>
-  <div class="max-w-6xl mx-auto px-4 sm:px-6">
-    <div class="md:flex md:items-center md:justify-between py-4 md:py-8">
-      <ul class="flex mb-6 md:order-1 md:ml-4 md:mb-0">
-        {
-          links.map((link, index) => (
-            <li class={index > 0 ? "ml-4" : ""}>
-              <a
-                class={`rounded-full shadow link ${index > 0 ? "p-1.5" : "px-0 py-1.5"}`}
-                aria-label={link.label}
-                href={link.url}
-                target="_blank"
-              >
-                <Icon name={link.icon} class="w-5 h-5" />
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-      <div class="text-sm text-gray-700 mr-4 dark:text-slate-400">
-        &copy; {today.getFullYear()} David Hu. All rights reserved.
-      </div>
-    </div>
-  </div>
+<footer class="wrap">
+  <span>&copy; {new Date().getFullYear()} David Hu</span>
+  <nav aria-label="Footer">
+    <a href="/contact">Contact</a>
+    {socialLinks.map(({ url, label }) => (
+      <a href={url}>{label}</a>
+    ))}
+    <a href="/rss.xml">RSS</a>
+  </nav>
 </footer>
+
+<style>
+  footer,
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  footer {
+    border-top: 1px solid var(--rule);
+    justify-content: space-between;
+    margin-top: auto;
+    padding-block: 2rem 2.75rem;
+    font-size: 0.93rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 570px) {
+    footer {
+      flex-direction: column-reverse;
+    }
+
+    nav {
+      gap: 4vw;
+    }
+  }
+</style>

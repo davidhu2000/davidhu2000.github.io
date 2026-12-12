@@ -1,6 +1,5 @@
 ---
-// Import the global.css file here so that it is included on
-// all pages through the use of the <BaseHead /> component.
+import portrait from "../assets/main/me.webp";
 import "../styles/global.css";
 
 export interface Props {
@@ -9,11 +8,14 @@ export interface Props {
   image?: string;
 }
 
-const { title, description, image = "/main/me.webp" } = Astro.props;
+const { title, description, image = portrait.src } = Astro.props;
 ---
 
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+
 <!-- Google Tag Manager -->
-<script>
+<script is:inline>
   (function (w, d, s, l, i) {
     w[l] = w[l] || [];
     w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
@@ -29,7 +31,7 @@ const { title, description, image = "/main/me.webp" } = Astro.props;
 
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1QNQSLWFZT"></script>
-<script>
+<script is:inline>
   window.dataLayer = window.dataLayer || [];
   function gtag() {
     dataLayer.push(arguments);
@@ -40,11 +42,10 @@ const { title, description, image = "/main/me.webp" } = Astro.props;
 </script>
 
 <!-- Global Metadata -->
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1.0" />
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="manifest" href="/site.webmanifest" />
 <meta name="generator" content={Astro.generator} />
 
@@ -73,8 +74,4 @@ const { title, description, image = "/main/me.webp" } = Astro.props;
 <meta property="twitter:description" content={description} />
 <meta property="twitter:image" content={new URL(image, Astro.url)} />
 
-<!-- Fonts -->
-<link
-  rel="preload"
-  href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
-/>
+<link rel="alternate" type="application/rss+xml" title="David Hu" href="/rss.xml" />
