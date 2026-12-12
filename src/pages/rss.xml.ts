@@ -7,6 +7,7 @@ export async function GET() {
     title: SITE.name,
     description: SITE.description,
     site: import.meta.env.SITE,
+    trailingSlash: false,
     items: await pagesGlobToRssItems(import.meta.glob("./blog/*.{md,mdx}")),
   });
 }
