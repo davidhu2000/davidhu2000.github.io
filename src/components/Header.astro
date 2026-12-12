@@ -13,7 +13,7 @@ const active = section === "tag" ? "/blog" : `/${section}`;
 ---
 
 <header class="wrap">
-  <a href="/" class="signature" aria-label="David Hu, home">
+  <a href="/" aria-label="David Hu, home">
     <Logo />
   </a>
   <nav aria-label="Main">
@@ -64,10 +64,6 @@ const active = section === "tag" ? "/blog" : `/${section}`;
     padding-block: 1.65rem;
   }
 
-  .signature {
-    margin-left: -0.2rem;
-  }
-
   nav {
     gap: clamp(1.3rem, 3vw, 2.5rem);
     font-weight: 550;
@@ -111,10 +107,6 @@ const active = section === "tag" ? "/blog" : `/${section}`;
   @media (max-width: 760px) {
     header {
       padding-block: 1rem;
-    }
-
-    .signature {
-      width: clamp(4rem, 23vw, 6rem);
     }
 
     nav {
