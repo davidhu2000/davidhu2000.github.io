@@ -1,212 +1,74 @@
 ---
 import { Icon } from "astro-icon/components";
-
+import Projects from "../components/Projects.astro";
 import PageLayout from "../layouts/PageLayout.astro";
-import { Image } from "astro:assets";
-import reactSpinnersImage from "../assets/main/project-react-spinners.png";
-import kubeKnotsDarkImage from "../assets/main/project-kube-knots-dark.png";
-import kubeKnotsLightImage from "../assets/main/project-kube-knots-light.png";
+import { SITE } from "../config";
 
-const canonical = new URL(`projects`, Astro.site);
-
-const title = "David Hu's Projects";
-const description = "The list of projects that David Hu has worked on.";
-
-interface GithubResponse {
-  stargazers_count: number;
-}
-
-const reactSpinners = await fetch("https://api.github.com/repos/davidhu2000/react-spinners").then(
-  (res) => res.json() as Promise<GithubResponse>
-);
-const kubeKnots = await fetch("https://api.github.com/repos/davidhu2000/kube-knots").then(
-  (res) => res.json() as Promise<GithubResponse>
-);
+const title = "Projects — David Hu";
+const description = "Magic Hour, React Spinners, Kube Knots, and other tools I’ve built.";
+const tools = [
+  {
+    name: "Magic Hour Node.js SDK",
+    description: "Generate video, images, and audio from TypeScript or JavaScript.",
+    href: "https://github.com/magichourhq/magic-hour-node",
+  },
+  {
+    name: "Pull Request Review Queue",
+    description: "A Chrome extension that takes you to the next GitHub PR waiting for your review.",
+    href: "https://github.com/davidhu2000/pull-request-review-queue",
+  },
+];
 ---
 
-<PageLayout meta={{ title, description, canonical }}>
-  <main>
-    <section class="px-4 sm:px-6 pt-8 sm:pt-16 lg:pt-20 mx-auto max-w-3xl">
-      <header>
-        <h1 class={`text-center text-5xl md:text-[3.50rem] font-bold mb-8`}>
-          {title}
-        </h1>
-      </header>
+<PageLayout meta={{ title, description }}>
+  <main class="wrap">
+    <h1 class="page-top">Projects</h1>
+    <section class="section" aria-label="Featured projects">
+      <Projects detailed />
     </section>
-
-    <section class="p-4">
-      <div class="mx-auto max-w-6xl grid grid-cols-1 md:grid-cols-2 gap-8">
-        <div>
-          <div class="text-lg">
-            <h3
-              class="font-bold dark:text-white text-2xl mb-2 sm:text-3xl tracking-tight capitalize"
-            >
-              React Spinners
-            </h3>
-          </div>
-
-          <div class="flex mt-8">
-            <div class="flex-shrink-0">
-              <div class="flex items-center justify-center h-6">
-                <Icon name="mdi:package-variant-closed" class="w-5 h-5" />
-              </div>
-            </div>
-            <div class="ml-4">
-              <h3 class="font-medium dark:text-white leading-6 text-lg">Description</h3>
-              <p class="text-muted mt-2">
-                A collection of loading spinner components built for ReactJS, with zero external
-                dependencies. Each component includes storybook demos and documentation.
-              </p>
-            </div>
-          </div>
-
-          <div class="flex mt-4">
-            <div class="flex-shrink-0">
-              <div class="flex items-center justify-center h-6">
-                <Icon name="mdi:sparkles-outline" class="w-5 h-5" />
-              </div>
-            </div>
-            <div class="ml-4">
-              <h3 class="font-medium dark:text-white leading-6 text-lg">Highlights</h3>
-              <p class="text-muted mt-2">&gt;28 million downloads</p>
-              <p class="text-muted mt-2">{reactSpinners.stargazers_count} stars on github</p>
-              <p class="text-muted mt-2">used by &gt;100000 repositories</p>
-            </div>
-          </div>
-
-          <div class="flex mt-4">
-            <div class="flex-shrink-0">
-              <div class="flex items-center justify-center h-6">
-                <Icon name="mdi:external-link" class="w-5 h-5" />
-              </div>
-            </div>
-            <div class="ml-4">
-              <h3 class="font-medium dark:text-white leading-6 text-lg">Links</h3>
-              <div class="flex items-center mt-2">
-                <a
-                  class="text-muted block cursor-pointer"
-                  href="https://www.davidhu.io/react-spinners"
-                >
-                  Website
-                </a>
-                <span class="mx-2">·</span>
-                <a
-                  class="text-muted block cursor-pointer"
-                  href="https://github.com/davidhu2000/react-spinners"
-                >
-                  Github
-                </a>
-                <span class="mx-2">·</span>
-                <a
-                  class="text-muted block cursor-pointer"
-                  href="https://www.npmjs.com/package/react-spinners"
-                >
-                  NPM
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div>
-          <Image
-            src={reactSpinnersImage}
-            class="opacity-90 rounded-lg shadow-lg"
-            sizes="(max-width: 767px) 400px, 768px"
-            alt="React spinners"
-          />
-        </div>
+    <section class="section">
+      <div class="section-heading">
+        <h2 class="section-title">Developer tools</h2>
+        <a href={SITE.github} class="more">
+          GitHub <Icon name="mdi:arrow-top-right" />
+        </a>
       </div>
-    </section>
-
-    <section class="p-4">
-      <div class="mx-auto max-w-6xl grid grid-cols-1 md:grid-cols-2 gap-8">
-        <div>
-          <div class="text-lg">
-            <h3
-              class="font-bold dark:text-white text-2xl mb-2 sm:text-3xl tracking-tight capitalize"
-            >
-              Kube Knots
-            </h3>
+      {tools.map(({ name, description, href }) => (
+        <a href={href} class="tool">
+          <div>
+            <h3>{name}</h3>
+            <p>{description}</p>
           </div>
-
-          <div class="flex mt-8">
-            <div class="flex-shrink-0">
-              <div class="flex items-center justify-center h-6">
-                <Icon name="mdi:package-variant-closed" class="w-5 h-5" />
-              </div>
-            </div>
-            <div class="ml-4">
-              <h3 class="font-medium dark:text-white leading-6 text-lg">Description</h3>
-              <p class="text-muted mt-2">
-                A desktop application for managing Kubernetes clusters, built using rust and
-                reactJS.
-                <br />
-                This application is deployed to all major platforms, including Windows, Mac (Apple Silicon
-                and Intel), and Linux.
-              </p>
-            </div>
-          </div>
-
-          <div class="flex mt-4">
-            <div class="flex-shrink-0">
-              <div class="flex items-center justify-center h-6">
-                <Icon name="mdi:sparkles-outline" class="w-5 h-5" />
-              </div>
-            </div>
-            <div class="ml-4">
-              <h3 class="font-medium dark:text-white leading-6 text-lg">Highlights</h3>
-              <p class="text-muted mt-2">Available on all macos, windows, and linux</p>
-              <p class="text-muted mt-2">{kubeKnots.stargazers_count} stars on github 😅</p>
-            </div>
-          </div>
-
-          <div class="flex mt-4">
-            <div class="flex-shrink-0">
-              <div class="flex items-center justify-center h-6">
-                <Icon name="mdi:external-link" class="w-5 h-5" />
-              </div>
-            </div>
-            <div class="ml-4">
-              <h3 class="font-medium dark:text-white leading-6 text-lg">Links</h3>
-              <div class="flex items-center mt-2">
-                <a class="text-muted block cursor-pointer" href="https://www.davidhu.io/kube-knots">
-                  Website
-                </a>
-                <span class="mx-2">·</span>
-                <a
-                  class="text-muted block cursor-pointer"
-                  href="https://github.com/davidhu2000/kube-knots"
-                >
-                  Github
-                </a>
-                <span class="mx-2">·</span>
-                <a
-                  class="text-muted block cursor-pointer"
-                  href="https://www.davidhu.io/kube-knots/downloads"
-                >
-                  Download
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div>
-          <Image
-            src={kubeKnotsDarkImage}
-            class="opacity-90 rounded-lg shadow-lg hidden dark:block"
-            sizes="(max-width: 767px) 400px, 768px"
-            alt="Kube Knots"
-          />
-          <Image
-            src={kubeKnotsLightImage}
-            class="opacity-90 rounded-lg shadow-lg dark:hidden"
-            sizes="(max-width: 767px) 400px, 768px"
-            alt="Kube Knots"
-          />
-        </div>
-      </div>
+          <Icon name="mdi:arrow-top-right" />
+        </a>
+      ))}
     </section>
   </main>
 </PageLayout>
+
+<style>
+  .tool {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--rule);
+    padding-block: 1.5rem;
+    gap: 1rem;
+  }
+
+  h3 {
+    font-size: 1.35rem;
+    font-weight: 610;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.25rem;
+  }
+
+  p {
+    color: var(--body);
+  }
+
+  .tool svg {
+    flex: none;
+    font-size: 1.5rem;
+  }
+</style>

@@ -1,115 +1,114 @@
 ---
 import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import BlogListItem from "../components/BlogListItem.astro";
 import PostTags from "../components/PostTags.astro";
 import { formatDate } from "../helpers/formatDate";
 import type { IPostFrontmatter } from "../helpers/frontmatter";
 import { getPosts } from "../helpers/getPosts";
-import PageLayout from "../layouts/PageLayout.astro";
+import PageLayout from "./PageLayout.astro";
+import "../styles/code.css";
 
 interface Props {
-  content: IPostFrontmatter & { url: string };
+  content: IPostFrontmatter;
 }
 
-const {
-  content: { title, description, pubDate, heroImage, url, readingTime, file, tags },
-} = Astro.props as Props;
-
-const tweetLink = `https://twitter.com/intent/tweet?url=
- ${encodeURIComponent(Astro.request.url)}
-&text=${encodeURIComponent(`I just read "${title}" by @notdavidhu\n\n`)}`;
-
-const fileExtension = file.split(".").pop();
-
-const githubLink = `https://github.com/davidhu2000/davidhu2000.github.io/blob/main/src/pages${url}.${fileExtension}`;
-
-const posts = getPosts();
-
-const currentPostIndex = posts.findIndex(
-  (post) => post.frontmatter.title === title && post.frontmatter.description === description
-);
-
-posts.splice(currentPostIndex, 1);
-
-const otherPosts = posts.slice(-3);
-
-const images = import.meta.glob("../assets/blog/**/*", {
-  eager: true,
-});
-
-const image = images[heroImage] as { default: ImageMetadata };
-
-const heroImageMetadata = image.default as ImageMetadata;
+const { title, description, pubDate, heroImage, readingTime, file, tags } = Astro.props.content;
+const share = new URLSearchParams({ url: Astro.url.href, text: `${title} by @notdavidhu` });
+const githubLink = `https://github.com/davidhu2000/davidhu2000.github.io/blob/main/src/pages/blog/${file.split("/").pop()}`;
+const otherPosts = getPosts()
+  .filter((post) => post.frontmatter.title !== title)
+  .slice(0, 2);
+const images = import.meta.glob<{ default: ImageMetadata }>("../assets/blog/**/*", { eager: true });
+const image = images[heroImage]!.default;
 ---
 
-<PageLayout meta={{ title, description, image: heroImage }}>
-  <main>
-    <section class="py-8 sm:py-16 lg:py-20 mx-auto">
-      <article>
-        <header>
-          <p class="max-w-3xl mx-auto text-center">
-            <time datetime={pubDate}>{formatDate(pubDate)}</time> ~ {readingTime}
-          </p>
-
-          <h1
-            class="px-4 sm:px-6 max-w-3xl mx-auto text-center text-5xl md:text-[3.50rem] font-bold leading-tighter tracking-tighter mb-6"
-          >
-            {title}
-          </h1>
-
-          <PostTags tags={tags} class="flex justify-center" />
-        </header>
-
-        <Image
-          src={heroImageMetadata}
-          class="max-w-full lg:max-w-6xl mx-auto mt-4 mb-6 sm:rounded-md bg-gray-400 dark:bg-slate-700"
-          sizes="(max-width: 900px) 400px, 900px"
-          alt="Blog Hero Image"
-        />
-
-        <div
-          class="container mx-auto px-4 sm:px-6 max-w-3xl prose prose-lg lg:prose-xl dark:prose-invert dark:prose-headings:text-slate-300 prose-md prose-headings:leading-tighter prose-headings:tracking-tighter prose-headings:font-bold prose-a:text-blue-600 dark:prose-a:text-blue-400 prose-img:rounded-md prose-img:shadow-lg mt-8"
-        >
-          <slot />
+<PageLayout meta={{ title, description, image: image.src }}>
+  <main class="reading">
+    <article>
+      <header class="page-top">
+        <a href="/blog" class="more">
+          <Icon name="mdi:arrow-left" /> All posts
+        </a>
+        <h1>{title}</h1>
+        <div class="meta">
+          <time datetime={pubDate}>{formatDate(pubDate)}</time>
+          {readingTime}
+          <PostTags tags={tags} />
         </div>
+      </header>
 
-        <footer class="max-w-3xl mx-auto mt-4 mb-6 px-4 sm:px-6 flex">
-          <a class="link px-0" target="_blank" rel="noreferrer noopener" href={tweetLink}>
-            Tweet this article
-          </a>
+      <Image src={image} class="cover" width={Math.min(image.width, 1100)} loading="eager" alt="" />
+      <div class="prose prose-lg dark:prose-invert">
+        <slot />
+      </div>
 
-          <a class="link px-0 ml-8" target="_blank" rel="noreferrer noopener" href={githubLink}>
-            Edit on github
-          </a>
-        </footer>
+      <footer>
+        <a class="more" href={`https://twitter.com/intent/tweet?${share}`}>
+          Share on X <Icon name="mdi:arrow-top-right" />
+        </a>
+        <a class="more" href={githubLink}>
+          Edit on GitHub <Icon name="mdi:arrow-top-right" />
+        </a>
+      </footer>
+    </article>
 
-        <figure
-          class="mx-auto max-w-3xl px-6 py-4 italic bg-neutral-100 text-gray-500 dark:text-white border-neutral-500 dark:bg-gray-800"
-        >
-          <p class="font-bold">More you say? Here you go:</p>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-            {
-              otherPosts.map((post, index) => (
-                <a
-                  href={post.url}
-                  class={`mt-2 pointer link group duration-300 flex-col md:block text-center ${
-                    index === otherPosts.length - 1 ? "hidden" : ""
-                  }`}
-                >
-                  <div class="flex w-52 h-32 rounded-md overflow-hidden">
-                    <Image
-                      src={post.frontmatter.heroImageMetadata}
-                      class="object-fill rounded-md bg-gray-400 dark:bg-slate-700 group-hover:ring-4 group-hover:ring-sky-400 dark:group-hover:ring-sky-500 transition ease-in duration-300"
-                      alt="Next Blog Hero Image"
-                    />
-                  </div>
-                  <span class="block mt-2">{post.frontmatter.title}</span>
-                </a>
-              ))
-            }
-          </div>
-        </figure>
-      </article>
-    </section>
+    {otherPosts.length > 0 && (
+      <section class="section">
+        <div class="section-heading">
+          <h2 class="section-title">More writing</h2>
+        </div>
+        {otherPosts.map((post) => (
+          <BlogListItem post={post} />
+        ))}
+      </section>
+    )}
   </main>
 </PageLayout>
+
+<style>
+  h1 {
+    font-size: clamp(2.6rem, 5vw, 4.2rem);
+    margin-block: 0.53em 0.35em;
+  }
+
+  .meta,
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    font-size: 0.96rem;
+    color: var(--muted);
+  }
+
+  .cover {
+    border-radius: 0.8rem;
+    width: 100%;
+    max-height: 23rem;
+    object-fit: cover;
+    margin-bottom: 2rem;
+  }
+
+  .prose {
+    max-width: none;
+    overflow-wrap: anywhere;
+    color: var(--body);
+    --tw-prose-headings: var(--ink);
+    --tw-prose-links: var(--hover);
+    --tw-prose-code: var(--ink);
+  }
+
+  .prose :global(a) {
+    text-underline-offset: 0.2em;
+  }
+
+  .prose :global(td:not(:first-child)) {
+    white-space: nowrap;
+  }
+
+  footer {
+    margin-block: 2.5rem 4rem;
+    justify-content: space-between;
+  }
+</style>

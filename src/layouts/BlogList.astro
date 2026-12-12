@@ -1,35 +1,50 @@
 ---
+import type { Page } from "astro";
+import { Icon } from "astro-icon/components";
 import BlogListItem from "../components/BlogListItem.astro";
 import Pagination from "../components/Pagination.astro";
-import type { IPageProps } from "../helpers/staticPathProps";
+import { SITE } from "../config";
+import type { TPost } from "../helpers/getPosts";
+import PageLayout from "./PageLayout.astro";
 
-interface Props extends IPageProps {
-  title: string;
-  tags?: string[];
+interface Props {
+  page: Page<TPost>;
+  tag?: string;
 }
 
-const { title, page } = Astro.props;
+const { tag, page } = Astro.props;
+const section = tag ? `Posts by tag '${tag}'` : "Writing";
+const pageSuffix = page.currentPage > 1 ? ` — Page ${page.currentPage}` : "";
+const title = `${section}${pageSuffix} — ${SITE.name}`;
+const description = tag
+  ? SITE.description
+  : "David Hu on building software, picking technologies, and managing infrastructure.";
 ---
 
-<section class="px-4 sm:px-6 py-8 sm:py-16 lg:py-20 mx-auto max-w-3xl">
-  <header>
-    <h1 class={`text-center text-5xl md:text-[3.50rem] font-bold mb-8 md:mb-16`}>
-      {title}
-    </h1>
-  </header>
-  <ul>
-    {
-      page.data.map((post) => (
-        <li class="mb-10 md:mb-16">
-          <BlogListItem post={post} />
-        </li>
-      ))
-    }
-  </ul>
+<PageLayout meta={{ title, description }}>
+  <main class="reading">
+    <header class="page-top">
+      {tag && (
+        <a href="/blog" class="more">
+          <Icon name="mdi:arrow-left" /> All posts
+        </a>
+      )}
+      <h1 class:list={{ topic: tag }}>{tag ? `#${tag}` : "Writing"}</h1>
+    </header>
+    {page.data.map((post) => (
+      <BlogListItem post={post} detailed />
+    ))}
+    <Pagination prevUrl={page.url.prev} nextUrl={page.url.next} />
+  </main>
+</PageLayout>
 
-  {
-    (page.url.prev || page.url.next) && (
-      <Pagination prevUrl={page.url.prev} nextUrl={page.url.next} />
-    )
+<style>
+  .topic {
+    font-size: min(10vw, 4.5rem);
+    overflow-wrap: anywhere;
   }
-</section>
+
+  .more {
+    margin-bottom: 1.7rem;
+  }
+</style>

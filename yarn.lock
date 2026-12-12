@@ -95,15 +95,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@astrojs/prefetch@npm:0.4.1":
-  version: 0.4.1
-  resolution: "@astrojs/prefetch@npm:0.4.1"
-  dependencies:
-    throttles: ^1.0.1
-  checksum: 83bb0957fff80f9a0c9cb303ac2c3b8c87d4519f0879dc0cfbc02498303efcc92aacb9b1eb6091ad60048f2cb5cba12b94d688641fd9cc71672912a7d47e03ef
-  languageName: node
-  linkType: hard
-
 "@astrojs/prism@npm:3.2.0":
   version: 3.2.0
   resolution: "@astrojs/prism@npm:3.2.0"
@@ -257,10 +248,11 @@ __metadata:
   resolution: "@davidhu/blog@workspace:."
   dependencies:
     "@astrojs/mdx": 4.2.5
-    "@astrojs/prefetch": 0.4.1
     "@astrojs/rss": 4.0.11
     "@astrojs/sitemap": 3.3.1
     "@astrojs/tailwind": 6.0.2
+    "@fontsource-variable/dm-sans": ^5.3.1
+    "@fontsource-variable/newsreader": ^5.3.1
     "@iconify-json/fa-brands": ^1.2.1
     "@iconify-json/mdi": ^1.2.3
     "@iconify-json/simple-icons": ^1.2.33
@@ -460,6 +452,20 @@ __metadata:
   version: 0.25.2
   resolution: "@esbuild/win32-x64@npm:0.25.2"
   conditions: os=win32 & cpu=x64
+  languageName: node
+  linkType: hard
+
+"@fontsource-variable/dm-sans@npm:^5.3.1":
+  version: 5.3.1
+  resolution: "@fontsource-variable/dm-sans@npm:5.3.1"
+  checksum: 36280e01f8544d015daa8974a5580cd3cb2070aba3d84c216e7610d8c7fe0a4ee2d5d41f99c0d2c76182a9c261eda953ba2c83db1a383c2b2cc75b72420418bf
+  languageName: node
+  linkType: hard
+
+"@fontsource-variable/newsreader@npm:^5.3.1":
+  version: 5.3.1
+  resolution: "@fontsource-variable/newsreader@npm:5.3.1"
+  checksum: 2f91fef49acb938ce7f77057195ca1434385f58581709b79c017df5da4942ed132fff48c7f5b7807f06e90ae91d4d55046f5dc0952087ade2812f99fb8cdf64c
   languageName: node
   linkType: hard
 
@@ -7239,13 +7245,6 @@ __metadata:
   version: 1.0.0
   resolution: "throttleit@npm:1.0.0"
   checksum: 1b2db4d2454202d589e8236c07a69d2fab838876d370030ebea237c34c0a7d1d9cf11c29f994531ebb00efd31e9728291042b7754f2798a8352ec4463455b659
-  languageName: node
-  linkType: hard
-
-"throttles@npm:^1.0.1":
-  version: 1.0.1
-  resolution: "throttles@npm:1.0.1"
-  checksum: 0f3b36b8fcba720df7ab283f40f4e4d6b1b31939dba7fafac6e4e8bc1743eeaff546916a66344be7af1d7a2d014d799e7924009a15118887aef0cfc5292559a1
   languageName: node
   linkType: hard
 

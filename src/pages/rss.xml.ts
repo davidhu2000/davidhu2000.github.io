@@ -2,7 +2,7 @@ import rss, { pagesGlobToRssItems } from "@astrojs/rss";
 
 import { SITE } from "../config";
 
-export async function get() {
+export async function GET() {
   return rss({
     title: SITE.name,
     description: SITE.description,

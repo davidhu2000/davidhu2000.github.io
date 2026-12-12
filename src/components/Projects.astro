@@ -1,0 +1,169 @@
+---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import magicHour from "../assets/main/magic-hour.webp";
+import kubeKnots from "../assets/main/kube-knots.webp";
+import SpinnerArt from "./SpinnerArt.astro";
+
+const { detailed = false } = Astro.props;
+const Heading = detailed ? "h2" : "h3";
+
+async function githubLabel(repo: string) {
+  if (!detailed) return "GitHub";
+  const stars = await fetch(`https://api.github.com/repos/davidhu2000/${repo}`, {
+    signal: AbortSignal.timeout(3000),
+  })
+    .then((response) => response.json())
+    .then((data) => data.stargazers_count as number)
+    .catch(() => undefined);
+  return stars ? `GitHub ★ ${stars.toLocaleString("en-US")}` : "GitHub";
+}
+
+const [spinners, knots] = await Promise.all([
+  githubLabel("react-spinners"),
+  githubLabel("kube-knots"),
+]);
+const projects = [
+  {
+    title: "Magic Hour",
+    href: "https://magichour.ai",
+    description: "AI tools for creating and editing video, images, and audio.",
+    details:
+      "Runbo and I turned his AI video prototypes into a browser editor and an API for creating video, images, and audio.",
+    image: magicHour,
+    links: [
+      { name: "Our story", href: "https://magichour.ai/about" },
+      { name: "API docs", href: "https://docs.magichour.ai" },
+    ],
+  },
+  {
+    title: "React Spinners",
+    href: "https://www.davidhu.io/react-spinners/",
+    description: "A collection of loading spinners for React with zero dependencies.",
+    details:
+      "I made a set of React loaders with zero dependencies. Pick a spinner, adjust the size, color, and speed, then copy the JSX.",
+    links: [
+      { name: spinners, href: "https://github.com/davidhu2000/react-spinners" },
+      { name: "npm", href: "https://www.npmjs.com/package/react-spinners" },
+    ],
+  },
+  {
+    title: "Kube Knots",
+    href: "https://www.davidhu.io/kube-knots/",
+    description: "A desktop app for managing Kubernetes clusters on macOS, Windows, and Linux.",
+    details:
+      "I built this desktop app with Rust and React to manage Kubernetes clusters on macOS, Windows, and Linux.",
+    image: kubeKnots,
+    links: [
+      { name: knots, href: "https://github.com/davidhu2000/kube-knots" },
+      { name: "Download", href: "https://www.davidhu.io/kube-knots/downloads" },
+    ],
+  },
+];
+---
+
+<div class="projects">
+  {projects.map(({ title, href, description, details, image, links }) => (
+    <article>
+      <a href={href}>
+        <div class="cover">
+          {image ? (
+            <Image
+              src={image}
+              alt=""
+              widths={[420, 760, 1000]}
+              sizes="(max-width: 760px) 90vw, (max-width: 1280px) 28vw, 360px"
+              quality={83}
+            />
+          ) : (
+            <SpinnerArt />
+          )}
+        </div>
+        <Heading class="title">
+          {title} <Icon name="mdi:arrow-top-right" />
+        </Heading>
+        <p>{detailed ? details : description}</p>
+      </a>
+      {detailed && (
+        <div class="links">
+          {links.map((link) => (
+            <a class="text-link" href={link.href}>
+              {link.name}
+            </a>
+          ))}
+        </div>
+      )}
+    </article>
+  ))}
+</div>
+
+<style>
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(1rem, 1.9vw, 1.65rem);
+  }
+
+  article {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cover {
+    overflow: hidden;
+    aspect-ratio: 16/9;
+    border-radius: 0.8rem;
+    isolation: isolate;
+  }
+
+  .cover :global(img),
+  .cover :global(svg) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .title {
+    display: flex;
+    align-items: center;
+    gap: 0.32em;
+    margin-block: 1rem 0.24rem;
+    font-size: clamp(1.22rem, 1.64vw, 1.42rem);
+    font-weight: 640;
+    letter-spacing: -0.036em;
+  }
+
+  .title svg {
+    font-size: 0.9em;
+  }
+
+  p {
+    line-height: 1.55;
+    color: var(--body);
+  }
+
+  .links {
+    margin-top: auto;
+    padding-top: 1rem;
+    display: flex;
+    gap: 1rem;
+    font-size: 0.93rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    img {
+      transition: transform 350ms ease-out;
+    }
+
+    a:is(:hover, :focus-visible) img {
+      transform: scale(1.035);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .projects {
+      grid-template-columns: 1fr;
+      gap: 2.2rem;
+    }
+  }
+</style>

@@ -1,58 +1,92 @@
 ---
-import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
 import { formatDate } from "../helpers/formatDate";
+import type { TPost } from "../helpers/getPosts";
 import PostTags from "./PostTags.astro";
 
-const { post } = Astro.props;
-
-const { frontmatter } = post;
-
-const maxLength = 340;
-let { description } = frontmatter;
-
-if (description.length > maxLength) {
-  description = `${description.slice(0, maxLength)}...`;
+interface Props {
+  post: TPost;
+  detailed?: boolean;
 }
+
+const { post, detailed } = Astro.props;
+const { pubDate, title, description, tags, readingTime } = post.frontmatter;
+const Heading = detailed ? "h2" : "h3";
 ---
 
-<article class="max-w-md mx-auto md:max-w-none grid md:grid-cols-2 gap-6 md:gap-8 group">
-  <a class="relative block" href={post.url} rel="prefetch">
-    <div class="relative h-0 pb-[56.25%] md:pb-[75%] md:h-80 lg:pb-[56.25%] rounded shadow-lg">
-      <Image
-        src={frontmatter.heroImageMetadata}
-        class="absolute inset-0 w-full h-full object-cover mb-6 rounded shadow-lg group-hover:ring-4 group-hover:ring-sky-400 dark:group-hover:ring-sky-500 transition ease-in duration-300"
-        alt={description}
-        sizes="(max-width: 767px) 400px, 768px"
-      
-      />
-    </div>
+<article>
+  <a href={post.url} data-astro-prefetch="viewport">
+    <time datetime={pubDate}>{formatDate(pubDate)}</time>
+    <Heading class="title">{title}</Heading>
+    <Icon name="mdi:arrow-right" />
   </a>
-  <div>
-    <header>
-      <h2 class="text-xl sm:text-2xl font-bold leading-snug mb-2 font-heading">
-        <a
-          class="group-hover:text-primary-600 decoration-1 transition ease-in duration-300 group-hover:text-sky-500 dark:group-hover:text-sky-400"
-          href={post.url}
-          rel="prefetch"
-        >
-          {frontmatter.title}
-        </a>
-      </h2>
-    </header>
-    <p class="text-md sm:text-lg flex-grow">
-      {description}
-    </p>
-    <footer class="mt-4">
-      <div>
-        <span class="text-gray-500 dark:text-slate-400">
-          <time datetime={frontmatter.pubDate}>{formatDate(frontmatter.pubDate)}</time> ~ {
-            frontmatter.readingTime
-          }
-        </span>
-      </div>
-      <div class="mt-4">
-        <PostTags tags={frontmatter.tags} />
-      </div>
-    </footer>
-  </div>
+  {detailed && (
+    <div class="details">
+      <p>{description}</p>
+      <footer>
+        <PostTags tags={tags} /> {readingTime}
+      </footer>
+    </div>
+  )}
 </article>
+
+<style>
+  article {
+    padding-block: 1.6rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  a {
+    display: grid;
+    grid-template-columns: 9rem 1fr auto;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .title {
+    font-weight: 560;
+    font-size: clamp(1.17rem, 1.7vw, 1.35rem);
+    letter-spacing: -0.03em;
+    line-height: 1.35;
+  }
+
+  a svg {
+    font-size: 1.3rem;
+  }
+
+  .details {
+    margin: 0.55rem 2.25rem 0 10rem;
+    color: var(--body);
+    line-height: 1.6;
+  }
+
+  footer,
+  time {
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+
+  footer {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    margin-top: 1rem;
+  }
+
+  @media (max-width: 700px) {
+    a {
+      grid-template-columns: 1fr auto;
+      row-gap: 0.35rem;
+    }
+
+    time {
+      grid-column: 1/-1;
+    }
+
+    .details {
+      margin-left: 0;
+      margin-right: 0;
+    }
+  }
+</style>
