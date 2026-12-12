@@ -1,9 +1,14 @@
 @import "@fontsource-variable/dm-sans";
 @import "@fontsource-variable/newsreader/standard.css";
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@custom-variant dark (&:where(.dark, .dark *));
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@theme {
+  --font-sans:
+    "DM Sans Variable", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+    "Segoe UI Symbol", "Noto Color Emoji";
+}
 
 :root {
   --paper: #fcfaf5;
@@ -39,6 +44,10 @@ body {
 ::selection {
   background: #ffb691;
   color: #191812;
+}
+
+button {
+  cursor: pointer;
 }
 
 a,
