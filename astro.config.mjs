@@ -24,7 +24,22 @@ const options = {
 export default defineConfig({
   site: "https://davidhu.io",
   trailingSlash: process.env.NODE_ENV === "development" ? "ignore" : "never",
-  integrations: [mdx(), sitemap(), icon({ iconDir: "src/components/icons" })],
+  integrations: [
+    mdx(),
+    sitemap({
+      // Projects are deployed from their own repos under davidhu.io/<repo>/,
+      // so Astro doesn't see them when it builds the sitemap.
+      customPages: [
+        "react-spinners/",
+        "hold/",
+        "internet-gpu/",
+        "rift-kingdom/",
+        "kube-knots/",
+        "kube-knots/downloads/",
+      ].map((path) => `https://davidhu.io/${path}`),
+    }),
+    icon({ iconDir: "src/components/icons" }),
+  ],
   compressHTML: true,
   vite: { plugins: [tailwindcss()] },
   prefetch: true,
