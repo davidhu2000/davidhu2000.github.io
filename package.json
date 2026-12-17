@@ -14,7 +14,7 @@
     "@astrojs/markdown-remark": "7.4.0",
     "@astrojs/mdx": "8.2.0",
     "@astrojs/rss": "4.0.20",
-    "@astrojs/sitemap": "3.7.7",
+    "@astrojs/sitemap": "3.7.8",
     "@fontsource-variable/dm-sans": "^5.3.1",
     "@fontsource-variable/newsreader": "^5.3.1",
     "@iconify-json/fa-brands": "^1.2.2",
