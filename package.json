@@ -22,7 +22,7 @@
     "@iconify-json/simple-icons": "^1.2.106",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "7.5.0",
+    "astro": "7.5.1",
     "astro-icon": "^1.2.0",
     "mdast-util-to-string": "^4.0.0",
     "prettier": "^3.10.2",

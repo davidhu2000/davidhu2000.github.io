@@ -266,9 +266,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@astrojs/vite-plugin-astro@npm:^0.1.5":
-  version: 0.1.5
-  resolution: "@astrojs/vite-plugin-astro@npm:0.1.5"
+"@astrojs/vite-plugin-astro@npm:^0.1.6":
+  version: 0.1.6
+  resolution: "@astrojs/vite-plugin-astro@npm:0.1.6"
   dependencies:
     "@astrojs/compiler-rs": "npm:^0.6.0"
     "@astrojs/internal-helpers": "npm:^0.14.0"
@@ -281,7 +281,7 @@ __metadata:
     zod: "npm:^4.6.7"
   peerDependencies:
     vite: ^8.3.3
-  checksum: 10c0/82d122bdcd10b38e1072e0c625cc48e49e3afe75d947c604d1feaf4074a21c0a0dacf6cd87bd570e8a6e7767ec46f615169e3829ede30334a2df4d8783d14a30
+  checksum: 10c0/c9df7cd63b2f2dbb193abc927bb437b67c413668a64fa98cd39685a6eb9b4aa8a5d660431ba05298fc426e255b1e5997325a976339e2309d9c328ede444b7bab
   languageName: node
   linkType: hard
 
@@ -457,7 +457,7 @@ __metadata:
     "@iconify-json/simple-icons": "npm:^1.2.106"
     "@tailwindcss/typography": "npm:^0.5.20"
     "@tailwindcss/vite": "npm:^4.3.5"
-    astro: "npm:7.5.0"
+    astro: "npm:7.5.1"
     astro-icon: "npm:^1.2.0"
     mdast-util-to-string: "npm:^4.0.0"
     prettier: "npm:^3.10.2"
@@ -1561,16 +1561,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"astro@npm:7.5.0":
-  version: 7.5.0
-  resolution: "astro@npm:7.5.0"
+"astro@npm:7.5.1":
+  version: 7.5.1
+  resolution: "astro@npm:7.5.1"
   dependencies:
     "@astrojs/compiler-rs": "npm:^0.6.0"
     "@astrojs/internal-helpers": "npm:^0.14.0"
     "@astrojs/markdown-satteri": "npm:^0.5.0"
     "@astrojs/runtime": "npm:^0.1.4"
     "@astrojs/telemetry": "npm:^3.4.2"
-    "@astrojs/vite-plugin-astro": "npm:^0.1.5"
+    "@astrojs/vite-plugin-astro": "npm:^0.1.6"
     "@capsizecss/unpack": "npm:^4.0.1"
     "@clack/prompts": "npm:^1.9.0"
     "@oslojs/encoding": "npm:^1.1.0"
@@ -1585,7 +1585,7 @@ __metadata:
     es-module-lexer: "npm:^3.0.5"
     flattie: "npm:^1.1.1"
     fontace: "npm:~0.4.1"
-    get-tsconfig: "npm:5.0.0-beta.6"
+    get-tsconfig: "npm:5.0.0-beta.7"
     github-slugger: "npm:^2.0.0"
     html-escaper: "npm:3.0.3"
     http-cache-semantics: "npm:^4.3.0"
@@ -1603,18 +1603,18 @@ __metadata:
     picomatch: "npm:^4.0.7"
     rolldown: "npm:~1.4.0"
     sharp: "npm:^0.35.4"
-    shiki: "npm:^4.6.0"
+    shiki: "npm:^4.6.1"
     smol-toml: "npm:^1.9.1"
     svgo: "npm:^4.1.0"
     tinyclip: "npm:^1.0.3"
-    tinyexec: "npm:^1.4.0"
+    tinyexec: "npm:^1.5.1"
     tinyglobby: "npm:^0.2.17"
     tinyps: "npm:^0.5.2"
     ultrahtml: "npm:^1.7.0"
     unifont: "npm:^1.0.3"
     unstorage: "npm:^1.17.6"
     verkit: "npm:^0.5.0"
-    vite: "npm:^8.4.1"
+    vite: "npm:^8.4.2"
     vitefu: "npm:^1.1.4"
     xxhash-wasm: "npm:^1.1.0"
     zod: "npm:^4.6.7"
@@ -1628,7 +1628,7 @@ __metadata:
       optional: true
   bin:
     astro: ./bin/astro.mjs
-  checksum: 10c0/1ac20d46d334cbb6e66c7affe46e88952a8ba0745d9ea9959ad012d4d28e34917ae0bc23115e00cba004ad9658db82d151603df1ea4ae7d005a7e90e74a26909
+  checksum: 10c0/ace170cccc82606844011b835a5095d9ff4e223f74ae2277dd3114daf9505387a051c92328c306df869e9fd13b35a23b0d908acca650d3714c7f4700358dcc24
   languageName: node
   linkType: hard
 
@@ -2214,12 +2214,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"get-tsconfig@npm:5.0.0-beta.6":
-  version: 5.0.0-beta.6
-  resolution: "get-tsconfig@npm:5.0.0-beta.6"
+"get-tsconfig@npm:5.0.0-beta.7":
+  version: 5.0.0-beta.7
+  resolution: "get-tsconfig@npm:5.0.0-beta.7"
   dependencies:
     resolve-pkg-maps: "npm:^1.0.0"
-  checksum: 10c0/661d07b469ca6a76d8075a40aef66b90e22775fe2cc5462b349f5af14def39d8ee8572a63a1cd65acb91fcf7f546969d20b330f8afe480ab5360136aaacc0fc3
+  checksum: 10c0/1b34c36f293a1a1ab99ce52acb902726a1ea57cbd74a11e22aeabbddc8eb4c3467878c79bbf0d716330a9b7e8aada82108f99f18f855e5f94503ac870b471fae
   languageName: node
   linkType: hard
 
@@ -4390,7 +4390,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tinyexec@npm:^1.3.1, tinyexec@npm:^1.4.0":
+"tinyexec@npm:^1.3.1, tinyexec@npm:^1.5.1":
   version: 1.5.1
   resolution: "tinyexec@npm:1.5.1"
   checksum: 10c0/829036d0a65f886b24566a4b4cffdf0c2338d3728d185393a9e408b737d66f783367c9d6250de9c532516e6c4f2051fc8f0b560e693ce9d7a5cd934fbca1ef89
@@ -4721,7 +4721,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"vite@npm:^8.4.1, vite@npm:^8.4.2":
+"vite@npm:^8.4.2":
   version: 8.4.2
   resolution: "vite@npm:8.4.2"
   dependencies:
