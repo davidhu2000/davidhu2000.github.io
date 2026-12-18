@@ -31,7 +31,7 @@
     "sharp": "^0.35.6",
     "shiki": "^4.6.1",
     "tailwindcss": "^4.3.5",
-    "typescript": "^6.0.3",
+    "typescript": "^7.0.2",
     "vite": "^8.4.2"
   },
   "resolutions": {
