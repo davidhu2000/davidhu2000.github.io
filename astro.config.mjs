@@ -34,6 +34,7 @@ export default defineConfig({
         "hold/",
         "internet-gpu/",
         "rift-kingdom/",
+        "mob-tide/",
         "kube-knots/",
         "kube-knots/downloads/",
       ].map((path) => `https://davidhu.io/${path}`),
