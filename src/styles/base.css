@@ -1,14 +1,6 @@
-@import "@fontsource-variable/dm-sans";
-@import "@fontsource-variable/newsreader/standard.css";
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 @custom-variant dark (&:where(.dark, .dark *));
-
-@theme {
-  --font-sans:
-    "DM Sans Variable", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
-    "Segoe UI Symbol", "Noto Color Emoji";
-}
 
 :root {
   --paper: #fcfaf5;
@@ -18,7 +10,7 @@
   --rule: #dedbd3;
   --accent: #ff5724;
   --hover: #bd3b10;
-  --serif: "Newsreader Variable", Georgia, serif;
+  --serif: Georgia, serif;
 }
 
 :root.dark {
