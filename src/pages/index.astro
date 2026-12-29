@@ -44,8 +44,8 @@ import PageLayout from "../layouts/PageLayout.astro";
           sizes="(max-width: 760px) min(100vw - 2.5rem, 32rem), min(46vw, 583px)"
           loading="lazy"
           fetchpriority="high"
-          formats={["avif"]}
-          fallbackFormat="webp"
+          formats={["avif", "webp"]}
+          fallbackFormat="png"
           quality={60}
         />
       ))}
