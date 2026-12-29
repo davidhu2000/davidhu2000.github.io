@@ -33,7 +33,6 @@
     "vite": "^8.4.2"
   },
   "resolutions": {
-    "css-select@^6.0.0": "7.0.0",
     "css-what@^7.0.0": "8.1.0",
     "postcss-selector-parser@6.0.10": "6.1.6"
   },
