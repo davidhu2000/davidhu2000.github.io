@@ -1,5 +1,6 @@
 ---
 import { Icon } from "astro-icon/components";
+import { directoryHref } from "../helpers/directoryHref";
 import { formatDate } from "../helpers/formatDate";
 import type { TPost } from "../helpers/getPosts";
 import PostTags from "./PostTags.astro";
@@ -15,7 +16,7 @@ const Heading = detailed ? "h2" : "h3";
 ---
 
 <article>
-  <a href={post.url} data-astro-prefetch>
+  <a href={directoryHref(post.url)} data-astro-prefetch>
     <time datetime={pubDate}>{formatDate(pubDate)}</time>
     <Heading class="title">{title}</Heading>
     <Icon name="mdi:arrow-right" />

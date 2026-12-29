@@ -33,6 +33,6 @@ We should not forget that coding is fun, and that's a critical piece of the pers
 
 Even if the new shiny framework isn't widely adopted where you might not use it for your work just yet (looking at you <a href="https://bun.sh/" target="_blank">Bun</a>. I have high hope for you, but can't quite put you in production yet.)
 
-As I mentioned in my first [blog post](/blog/first-post-on-my-new-blog), I learned <a href="https://astro.build/" target="_blank">Astro</a> while rebuilding my personal site. I found a new shiny framework that looked cool and decided to learn it. Could it have gone horrible where I would need to rebuild the site again? Possibly, but then again, I'd get to find another shiny framework and rebuild the site. So what's the downside?
+As I mentioned in my first [blog post](/blog/first-post-on-my-new-blog/), I learned <a href="https://astro.build/" target="_blank">Astro</a> while rebuilding my personal site. I found a new shiny framework that looked cool and decided to learn it. Could it have gone horrible where I would need to rebuild the site again? Possibly, but then again, I'd get to find another shiny framework and rebuild the site. So what's the downside?
 
 Go! Have fun and start some new projects!
