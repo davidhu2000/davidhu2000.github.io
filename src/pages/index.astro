@@ -39,11 +39,12 @@ import PageLayout from "../layouts/PageLayout.astro";
           src={src}
           class={src === illustration ? "dark:hidden" : "hidden dark:block"}
           alt="Overhead view of David wearing wired EarPods and a black T-shirt, typing on a laptop with five monitors and coffee nearby"
-          widths={[540, 820, 1140]}
-          sizes="(max-width: 760px) 95vw, (max-width: 1280px) 45vw, 580px"
+          widths={[540, 672, 820, 1140]}
+          sizes="auto, (max-width: 760px) 95vw, (max-width: 1280px) 45vw, 580px"
           loading="lazy"
           fetchpriority="high"
-          quality={84}
+          format="avif"
+          quality={65}
         />
       ))}
     </section>
