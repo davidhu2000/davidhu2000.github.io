@@ -42,6 +42,7 @@ export default defineConfig({
     icon({ iconDir: "src/components/icons" }),
   ],
   compressHTML: true,
+  build: { inlineStylesheets: "always" },
   vite: { plugins: [tailwindcss()] },
   prefetch: true,
   markdown: {
