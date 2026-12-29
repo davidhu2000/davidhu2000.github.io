@@ -16,7 +16,7 @@ const email = "davidhu.contact@gmail.com";
       <a class="text-link" href={`mailto:${email}`}>
         {email}
       </a>
-      <button type="button" aria-label="Copy email address" title="Copy email address" hidden>
+      <button type="button" aria-label="Copy email address" title="Copy email address" class="invisible">
         <Icon name="mdi:content-copy" />
       </button>
       <span role="status"></span>
@@ -34,7 +34,7 @@ const email = "davidhu.contact@gmail.com";
   const copy = document.querySelector<HTMLButtonElement>(".email button")!;
   const status = document.querySelector<HTMLElement>(".email [role=status]")!;
   const email = document.querySelector<HTMLAnchorElement>(".email a")!;
-  if (navigator.clipboard) copy.hidden = false;
+  if (navigator.clipboard) copy.classList.remove("invisible");
   copy.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(email.innerText);

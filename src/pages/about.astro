@@ -1,6 +1,6 @@
 ---
 import { Icon } from "astro-icon/components";
-import { Image } from "astro:assets";
+import { Picture } from "astro:assets";
 import portrait from "../assets/main/me.webp";
 import PageLayout from "../layouts/PageLayout.astro";
 
@@ -14,7 +14,16 @@ const description =
     <section class="page-top">
       <h1>About me</h1>
       <figure>
-        <Image src={portrait} alt="David Hu" width={500} loading="eager" />
+        <Picture
+          src={portrait}
+          alt="David Hu"
+          widths={[264, 320, 500]}
+          sizes="(max-width: 760px) 261px, min(29vw - 3.2rem, 317px)"
+          formats={["avif", "webp"]}
+          fallbackFormat="png"
+          quality={60}
+          priority
+        />
         <figcaption>Sometimes I write code. Other times, I write code with coffee.</figcaption>
       </figure>
       <div class="bio">
