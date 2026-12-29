@@ -9,7 +9,7 @@ tags: ["astro", "web-performance"]
 
 In my prior [post](/blog/first-post-on-my-new-blog), I detailed my experience of rebuilding my site using Astro. Now, I want to do some actual comparisons between old and new performance. I ran lighthouse on both and here are the results.
 
-### Light House Configurations
+## Light House Configurations
 
 For both tests, I used the same lighthouse configurations
 
@@ -19,11 +19,11 @@ For both tests, I used the same lighthouse configurations
 
 I also made sure to run the test in incognito mode to avoid extensions such as React DevTools affecting the results.
 
-### Light House Scores
+## Light House Scores
 
 I'd like to note these scores are a bit skewed as I removed the projects section which included a lot of unoptimized images/gifs, which are all loaded the moment the page loads.
 
-#### Category Scores
+### Category Scores
 
 | Category       | Old | New |
 | -------------- | --: | --: |
@@ -32,7 +32,7 @@ I'd like to note these scores are a bit skewed as I removed the projects section
 | Best Practices |  83 |  92 |
 | SEO            |  92 | 100 |
 
-#### Metrics
+### Metrics
 
 | Metric                   |   Old |   New |
 | ------------------------ | ----: | ----: |
@@ -51,12 +51,14 @@ AstroJS is a huge part of the performance gain, but also reworking/optimizing th
 
 In any case, the numbers are just:
 
-import { Image } from "astro:assets";
+import { Picture } from "astro:assets";
 import wowImage from "../../assets/blog/comparing-performance-between-old-new-sites/wow.webp";
 
-<Image
+<Picture
   src={wowImage}
   class="max-w-full lg:max-w-6xl mx-auto mt-4 mb-6 sm:rounded-md bg-gray-400 dark:bg-slate-700"
-  sizes="(max-width: 720px) 400px, 720px"
+  formats={["avif", "webp"]}
+  fallbackFormat="png"
+  quality={60}
   alt="wow!"
 />

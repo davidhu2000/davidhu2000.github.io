@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import { Picture } from "astro:assets";
 import { Icon } from "astro-icon/components";
 import BlogListItem from "../components/BlogListItem.astro";
 import PostTags from "../components/PostTags.astro";
@@ -38,7 +38,18 @@ const image = images[heroImage]!.default;
         </div>
       </header>
 
-      <Image src={image} class="cover" width={Math.min(image.width, 1100)} loading="eager" alt="" />
+      <Picture
+        src={image}
+        class="cover"
+        alt=""
+        width={Math.min(image.width, 1100)}
+        widths={[420, 672, 736, 1100]}
+        sizes="(max-width: 760px) calc(100vw - 2.5rem), min(88vw, 46rem)"
+        formats={["avif", "webp"]}
+        fallbackFormat="png"
+        quality={60}
+        priority
+      />
       <div class="prose prose-lg dark:prose-invert">
         <slot />
       </div>
@@ -97,6 +108,7 @@ const image = images[heroImage]!.default;
     --tw-prose-headings: var(--ink);
     --tw-prose-links: var(--hover);
     --tw-prose-code: var(--ink);
+    --tw-prose-pre-bg: #0d1117;
   }
 
   .prose :global(a) {

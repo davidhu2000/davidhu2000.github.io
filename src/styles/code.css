@@ -6,11 +6,10 @@ pre[data-language] {
 pre[data-language]::after {
   content: attr(data-language);
   font-size: 0.7rem;
-  opacity: 0.7;
   position: absolute;
   right: 1rem;
   text-align: right;
-  color: var(--tw-prose-captions);
+  color: #8b949e;
 }
 
 pre > code {
@@ -26,7 +25,7 @@ code [data-line]::before {
   margin-left: 1rem;
   display: inline-block;
   text-align: right;
-  color: rgba(115, 138, 148, 0.4);
+  color: #8b949e;
 }
 
 code [data-highlighted-line] {

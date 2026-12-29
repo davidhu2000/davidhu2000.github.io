@@ -123,13 +123,14 @@ const projects = [
 ---
 
 <div class="projects">
-  {(detailed ? projects : projects.slice(0, 6)).map(({ title, href, description, details, image, links }) => (
+  {(detailed ? projects : projects.slice(0, 6)).map(({ title, href, description, details, image, links }, index) => (
     <article>
       <a href={href}>
         <div class="cover">
           {image ? (
             <Picture
               src={image}
+              priority={detailed && index === 0}
               alt=""
               width={1000}
               widths={[420, 672, 760, 1000]}

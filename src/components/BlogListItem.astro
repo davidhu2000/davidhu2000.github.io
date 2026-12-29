@@ -15,7 +15,7 @@ const Heading = detailed ? "h2" : "h3";
 ---
 
 <article>
-  <a href={post.url} data-astro-prefetch="viewport">
+  <a href={post.url} data-astro-prefetch>
     <time datetime={pubDate}>{formatDate(pubDate)}</time>
     <Heading class="title">{title}</Heading>
     <Icon name="mdi:arrow-right" />
