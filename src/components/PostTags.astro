@@ -9,7 +9,7 @@ const { tags } = Astro.props;
 <ul aria-label="Topics">
   {tags.map((tag) => (
     <li>
-      <a href={`/tag/${tag}`}>#{tag}</a>
+      <a href={`/tag/${tag}/`}>#{tag}</a>
     </li>
   ))}
 </ul>

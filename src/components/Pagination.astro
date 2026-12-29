@@ -1,5 +1,6 @@
 ---
 import { Icon } from "astro-icon/components";
+import { directoryHref } from "../helpers/directoryHref";
 
 const { prevUrl, nextUrl } = Astro.props;
 ---
@@ -7,12 +8,12 @@ const { prevUrl, nextUrl } = Astro.props;
 {(prevUrl || nextUrl) && (
   <nav class="mt-8 flex" aria-label="Pagination">
     {prevUrl && (
-      <a class="more" href={prevUrl}>
+      <a class="more" href={directoryHref(prevUrl)}>
         <Icon name="mdi:arrow-left" /> Newer posts
       </a>
     )}
     {nextUrl && (
-      <a class="more ml-auto" href={nextUrl}>
+      <a class="more ml-auto" href={directoryHref(nextUrl)}>
         Older posts <Icon name="mdi:arrow-right" />
       </a>
     )}
