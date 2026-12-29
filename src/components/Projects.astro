@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import { Picture } from "astro:assets";
 import { Icon } from "astro-icon/components";
 import hold from "../assets/main/hold.webp";
 import internetGpu from "../assets/main/internet-gpu.png";
@@ -128,12 +128,15 @@ const projects = [
       <a href={href}>
         <div class="cover">
           {image ? (
-            <Image
+            <Picture
               src={image}
               alt=""
+              width={1000}
               widths={[420, 672, 760, 1000]}
               sizes="(max-width: 760px) 90vw, (max-width: 1024px) 43vw, (max-width: 1280px) 29vw, 360px"
-              quality={83}
+              formats={["avif"]}
+              fallbackFormat="webp"
+              quality={55}
             />
           ) : (
             <SpinnerArt />

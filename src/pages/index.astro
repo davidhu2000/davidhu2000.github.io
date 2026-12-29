@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import { Picture } from "astro:assets";
 import { Icon } from "astro-icon/components";
 import illustration from "../assets/hero-options/overhead.webp";
 import darkIllustration from "../assets/hero-options/overhead-dark.webp";
@@ -35,18 +35,25 @@ import PageLayout from "../layouts/PageLayout.astro";
         </div>
       </div>
       {[illustration, darkIllustration].map((src) => (
-        <Image
+        <Picture
           src={src}
-          class={src === illustration ? "dark:hidden" : "hidden dark:block"}
+          pictureAttributes={{ class: src === illustration ? "dark:hidden" : "hidden dark:block" }}
           alt="Overhead view of David wearing wired EarPods and a black T-shirt, typing on a laptop with five monitors and coffee nearby"
+          width={1140}
           widths={[540, 672, 820, 1140]}
-          sizes="auto, (max-width: 760px) 95vw, (max-width: 1280px) 45vw, 580px"
+          sizes="(max-width: 760px) min(100vw - 2.5rem, 32rem), min(46vw, 583px)"
           loading="lazy"
           fetchpriority="high"
-          format="avif"
-          quality={65}
+          formats={["avif"]}
+          fallbackFormat="webp"
+          quality={60}
         />
       ))}
+      <script is:inline>
+        // Start the visible hero immediately without fetching the other theme.
+        const heroes = document.querySelectorAll(".intro picture img");
+        heroes[document.documentElement.classList.contains("dark") ? 1 : 0].loading = "eager";
+      </script>
     </section>
 
     <section class="section">
